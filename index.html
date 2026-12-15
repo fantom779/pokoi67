@@ -1,0 +1,1105 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUTURETECH — Beyond Tomorrow</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cyan: #65eaff;
+  --blue: #397dff;
+  --purple: #9c70ff;
+  --bg: #050710;
+  --white: #f5f8ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(circle at 20% 20%, #102c60 0%, transparent 38%),
+    radial-gradient(circle at 80% 70%, #35165d 0%, transparent 35%),
+    #050710;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #397dff #050710;
+}
+
+/* NAVIGATION */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: #050710b8;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #ffffff12;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.brand span {
+  color: var(--cyan);
+}
+
+.top-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #8795b5;
+}
+
+.status {
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 2px;
+}
+
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #54f8bb;
+  margin-right: 9px;
+  box-shadow: 0 0 12px #54f8bb;
+}
+
+/* PROGRESS */
+
+.progress {
+  position: fixed;
+  top: 75px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 110;
+  background: #ffffff15;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  box-shadow: 0 0 15px var(--cyan);
+  transition: width .4s;
+}
+
+/* SLIDES */
+
+.slide {
+  min-height: 100svh;
+  height: auto;
+  position: relative;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  padding: 120px 9% 95px;
+  overflow: hidden;
+}
+
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  opacity: .38;
+  transition: transform 10s ease;
+}
+
+.slide:hover .slide-bg {
+  transform: scale(1.04);
+}
+
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #050710f5 0%,
+    #050710cf 50%,
+    #05071050 100%
+  );
+}
+
+.content {
+  width: min(1150px, 100%);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--cyan);
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(55px, 9vw, 120px);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -7px;
+}
+
+h2 {
+  font-size: clamp(38px, 6vw, 75px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin-bottom: 25px;
+}
+
+.gradient {
+  background: linear-gradient(100deg, #66efff, #6d9dff, #bd7dff);
+  background-size: 200%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gradient 5s infinite linear;
+}
+
+@keyframes gradient {
+  to { background-position: 200% center; }
+}
+
+.description {
+  font-size: 17px;
+  color: #b5c2dc;
+  line-height: 1.9;
+  max-width: 650px;
+  margin-top: 25px;
+}
+
+.small-line {
+  width: 70px;
+  height: 3px;
+  background: var(--cyan);
+  box-shadow: 0 0 20px var(--cyan);
+  margin: 25px 0;
+}
+
+.eyebrow {
+  color: #8391ac;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+/* BUTTONS */
+
+.actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.button {
+  padding: 16px 26px;
+  border-radius: 6px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .3s;
+  border: 1px solid #ffffff30;
+  background: #ffffff0a;
+  color: white;
+}
+
+.button.primary {
+  border: none;
+  color: #04101c;
+  background: linear-gradient(100deg, var(--cyan), #8b8cff);
+  box-shadow: 0 0 35px #47dfff35;
+}
+
+.button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 35px #54caff40;
+}
+
+/* GLASS CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.glass {
+  padding: 28px;
+  border: 1px solid #ffffff1c;
+  background: linear-gradient(135deg, #ffffff15, #ffffff04);
+  backdrop-filter: blur(15px);
+  border-radius: 13px;
+  transition: .35s;
+}
+
+.glass:hover {
+  transform: translateY(-8px);
+  border-color: #66eaff80;
+  box-shadow: 0 15px 50px #009dff20;
+}
+
+.icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.glass h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.glass p {
+  color: #aab7d0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* TWO COLUMNS */
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.photo {
+  min-height: 390px;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #ffffff25;
+  box-shadow: 0 20px 80px #0009;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo::after {
+  content: "FUTURETECH / 2035";
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: white;
+}
+
+/* BIG NUMBER */
+
+.big-number {
+  font-size: clamp(65px, 10vw, 125px);
+  font-weight: 900;
+  letter-spacing: -7px;
+  color: var(--cyan);
+  text-shadow: 0 0 45px #00d9ff40;
+}
+
+/* TIMELINE */
+
+.timeline {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.time-item {
+  padding: 20px;
+  border-top: 2px solid var(--cyan);
+  background: #ffffff09;
+}
+
+.time-item strong {
+  display: block;
+  font-size: 25px;
+  color: var(--cyan);
+  margin-bottom: 15px;
+}
+
+.time-item p {
+  color: #aab7d0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ARGUMENT */
+
+.arg {
+  display: flex;
+  gap: 18px;
+  padding: 21px 0;
+  border-bottom: 1px solid #ffffff1a;
+}
+
+.arg-num {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--cyan);
+}
+
+.arg h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.arg p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #aab7d0;
+}
+
+/* FINAL */
+
+.final {
+  text-align: center;
+}
+
+.final h2 {
+  font-size: clamp(45px, 9vw, 105px);
+}
+
+.final .description {
+  margin: 25px auto;
+}
+
+.final-mark {
+  font-size: 55px;
+  margin-bottom: 30px;
+  filter: drop-shadow(0 0 25px #00cfff);
+}
+
+/* SLIDE NUMBER */
+
+.slide-number {
+  position: absolute;
+  bottom: 40px;
+  left: 9%;
+  color: #76839f;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.slide-number span {
+  color: var(--cyan);
+}
+
+/* NAV ARROWS */
+
+.controls {
+  position: fixed;
+  bottom: 28px;
+  right: 6%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.controls button {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #ffffff30;
+  background: #101a2dce;
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 19px;
+  transition: .3s;
+}
+
+.controls button:hover {
+  background: var(--blue);
+  border-color: var(--cyan);
+}
+
+.counter {
+  font-size: 12px;
+  color: #aab7d0;
+  min-width: 55px;
+  text-align: center;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .9s, transform .9s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+  .slide {
+    padding: 110px 7% 100px;
+  }
+
+  .two {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  h1 {
+    letter-spacing: -3px;
+  }
+
+  .photo {
+    min-height: 250px;
+  }
+
+  .top-label {
+    display: none;
+  }
+}
+
+@media(max-width: 450px) {
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .slide {
+    padding-top: 105px;
+  }
+
+  .glass {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="topbar">
+  <div class="brand">FUTURE<span>TECH.</span></div>
+  <div class="top-label">BEYOND TOMORROW / 2035</div>
+  <div class="status">FUTURE IS NOW</div>
+</div>
+
+<div class="progress">
+  <div class="progress-bar" id="progress"></div>
+</div>
+
+<!-- SLIDE 01 -->
+
+<section class="slide" id="s1">
+  <div class="slide-bg" style="
+  background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=90')">
+  </div>
+
+  <div class="content reveal">
+    <div class="kicker">AN INDEPENDENT LOOK INTO THE FUTURE</div>
+
+    <h1>
+      THE<br>
+      <span class="gradient">FUTURE</span><br>
+      IS NOW.
+    </h1>
+
+    <div class="small-line"></div>
+
+    <p class="description">
+      Технологічний прогрес — не загроза.
+      Це найбільша можливість людства створити
+      світ, у якому майже неможливе стає реальністю.
+    </p>
+
+    <div class="actions">
+      <a class="button primary" href="#s2">ПОЧАТИ ДОСЛІДЖЕННЯ ↗</a>
+      <a class="button" href="#s9">НАШ ВИСНОВОК</a>
+    </div>
+  </div>
+
+  <div class="slide-number"><span>01</span> / 09 — INTRODUCTION</div>
+</section>
+
+<!-- SLIDE 02 -->
+
+<section class="slide" id="s2">
+  <div class="slide-bg" style="
+  background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=90')">
+  </div>
+
+  <div class="content reveal">
+    <div class="kicker">01 / THE BIG QUESTION</div>
+
+    <h2>
+      А ЩО, ЯКЩО<br>
+      <span class="gradient">НАСТУПНЕ ПОКОЛІННЯ</span><br>
+      ЖИТИМЕ ІНАКШЕ?
+    </h2>
+
+    <p class="description">
+      Уявіть світ, де лікарі можуть швидше виявляти
+      хвороби, роботи допомагають людям,
+      а знання доступні кожному.
+
+      Це не просто фантастика. Багато таких
+      технологій уже існують.
+    </p>
+
+    <div class="actions">
+      <a href="#s3" class="button primary">ПОГЛЯНЬМО БЛИЖЧЕ →</a>
+    </div>
+  </div>
+
+  <div class="slide-number"><span>02</span> / 09 — THE QUESTION</div>
+</section>
+
+<!-- SLIDE 03 -->
+
+<section class="slide" id="s3">
+  <div class="slide-bg" style="
+  background-image:url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=2000&q=90')">
+  </div>
+
+  <div class="content reveal">
+    <div class="kicker">02 / ARTIFICIAL INTELLIGENCE</div>
+
+    <div class="two">
+      <div>
+        <h2>
+          РОЗУМ,<br>
+          ЯКИЙ <span class="gradient">ДОПОМАГАЄ.</span>
+        </h2>
+
+        <p class="description">
+          Штучний інтелект відкриває нову епоху.
+          Він допомагає аналізувати інформацію,
+          досліджувати складні явища, створювати
+          нові проєкти та прискорювати роботу людей.
+        </p>
+
+        <div class="small-line"></div>
+
+        <p class="description">
+          Головне: ШІ повинен бути інструментом
+          людини, а не заміною людського мислення.
+        </p>
+      </div>
+
+      <div class="photo" style="
+      background-image:url('https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=1000&q=90')">
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-number"><span>03</span> / 09 — AI REVOLUTION</div>
+</section>
+
+<!-- SLIDE 04 -->
+
+<section class="slide" id="s4">
+  <div class="slide-bg" style="
+  background-image:url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2000&q=90')">
+  </div>
+
+  <div class="content reveal">
+    <div class="kicker">03 / MEDICINE OF TOMORROW</div>
+
+    <div class="two">
+      <div>
+        <div class="big-number">01</div>
+
+        <h2>
+          МЕДИЦИНА<br>
+          <span class="gradient">НОВОГО РІВНЯ.</span>
+        </h2>
+
+        <p class="description">
+          Сучасні технології допомагають лікарям
+          виявляти захворювання, досліджувати
+          людський організм і проводити складні
+          медичні процедури.
+
+          Технологічний прогрес — це не тільки
+          комфорт. Це можливість покращувати
+          якість і тривалість життя.
+        </p>
+      </div>
+
+      <div class="photo" style="
+      background-image:url('https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1000&q=90')">
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-number"><span>04</span> / 09 — HEALTHCARE</div>
+</section>
+
+<!-- SLIDE 05 -->
+
+<section class="slide" id="s5">
+  <div class="slide-bg" style="
+  background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=90')">
+  </div>
+
+  <div class="content reveal">
+    <div class="kicker">04 / A NEW WORLD OF OPPORTUNITIES</div>
+
+    <h2>
+      БІЛЬШЕ МОЖЛИВОСТЕЙ.<br>
+      <span class="gradient">МЕНШЕ ОБМЕЖЕНЬ.</span>
+    </h2>
+
+    <div class="grid">
+      <div class="glass">
+        <div class="icon">🎓</div>
+        <h3>ОСВІТА</h3>
+        <p>
+          Навчання онлайн, доступ до бібліотек,
+          курсів та знань з усього світу.
+        </p>
+      </div>
+
+      <div class="glass">
+        <div class="icon">🌍</div>
+        <h3>КОМУНІКАЦІЯ</h3>
+        <p>
+          Миттєве спілкування та співпраця
+          між людьми з різних країн.
+        </p>
+      </div>
+
+      <div class="glass">
+        <div class="icon">🚀</div>
+        <h3>КОСМОС</h3>
+        <p>
+          Нові дослідження, супутники,
+          космічні місії та відкриття.
+        </p>
+      </div>
+
+      <div class="glass">
+        <div class="icon">⚡</div>
+        <h3>ЕНЕРГЕТИКА</h3>
+        <p>
+          Розвиток сонячної, вітрової
+          та інших чистих джерел енергії.
+        </p>
+      </div>
+
+      <div class="glass">
+        <div class="icon">🤖</div>
+        <h3>РОБОТОТЕХНІКА</h3>
+        <p>
+          Автоматизація небезпечних,
+          важких і повторюваних завдань.
+        </p>
+      </div>
+
+      <div class="glass">
+        <div class="icon">💡</div>
+        <h3>ІННОВАЦІЇ</h3>
+        <p>
+          Нові ідеї, винаходи, професії
+          та можливості для розвитку.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-number"><span>05</span> / 09 — OPPORTUNITIES</div>
+</section>
+
+<!-- SLIDE 06 -->
+
+<section class="slide" id="s6">
+  <div class="slide-bg" style="
+  background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=90')">
+  </div>
+
+  <div class="content reveal">
+    <div class="kicker">05 / WHY WE SUPPORT PROGRESS</div>
+
+    <h2>
+      НАШІ <span class="gradient">АРГУМЕНТИ.</span>
+    </h2>
+
+    <p class="description">
+      Чому ми підтримуємо технологічний розвиток?
+    </p>
+
+    <div class="grid">
+      <div class="glass">
+        <div class="icon">01</div>
+        <h3>РОЗВИТОК ЛЮДСТВА</h3>
+        <p>
+          Наука і техніка допомагають
+          розв'язувати складні проблеми
+          та відкривати нові горизонти.
+        </p>
+      </div>
+
+      <div class="glass">
+        <div class="icon">02</div>
+        <h3>ЯКІСТЬ ЖИТТЯ</h3>
+        <p>
+          Технології полегшують працю,
+          покращують медицину та
+          роблять послуги доступнішими.
+        </p>
+      </div>
+
+      <div class="glass">
+        <div class="icon">03</div>
+        <h3>МАЙБУТНІ ПОКОЛІННЯ</h3>
+        <p>
+          Інновації створюють можливості
+          для освіти, науки та розвитку
+          нових професій.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-number"><span>06</span> / 09 — OUR ARGUMENTS</div>
+</section>
+
+<!-- SLIDE 07 -->
+
+<section class="slide" id="s7">
+  <div class="slide-bg" style="
+  background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=2000&q=90')">
+  </div>
+
+  <div class="content reveal">
+    <div class="kicker">06 / RESPONSIBLE INNOVATION</div>
+
+    <h2>
+      ПРОГРЕС — ТАК.<br>
+      <span class="gradient">БЕЗВІДПОВІДАЛЬНІСТЬ — НІ.</span>
+    </h2>
+
+    <p class="description">
+      Ми визнаємо, що нові технології мають ризики.
+      Але правильне рішення — не зупиняти розвиток,
+      а навчитися керувати ним.
+    </p>
+
+    <div class="arg">
+      <div class="arg-num">01</div>
+      <div>
+        <h3>ЗАХИСТ ІНФОРМАЦІЇ</h3>
+        <p>Кібербезпека, надійні паролі та захист приватності.</p>
+      </div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-num">02</div>
+      <div>
+        <h3>ЕКОЛОГІЧНА ВІДПОВІДАЛЬНІСТЬ</h3>
+        <p>Переробка електроніки та розвиток чистої енергетики.</p>
+      </div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-num">03</div>
+      <div>
+        <h3>КОНТРОЛЬ ШТУЧНОГО ІНТЕЛЕКТУ</h3>
+        <p>Людина повинна перевіряти результати та приймати важливі рішення.</p>
+      </div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-num">04</div>
+      <div>
+        <h3>ЦИФРОВА ГРАМОТНІСТЬ</h3>
+        <p>Відповідальне використання технологій і перевірка інформації.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-number"><span>07</span> / 09 — RESPONSIBILITY</div>
+</section>
+
+<!-- SLIDE 08 -->
+
+<section class="slide" id="s8">
+  <div class="slide-bg" style="
+  background-image:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=2000&q=90')">
+  </div>
+
+  <div class="content reveal">
+    <div class="kicker">07 / THE NEXT GENERATION</div>
+
+    <h2>
+      МАЙБУТНЄ<br>
+      <span class="gradient">СТВОРЮЄТЬСЯ СЬОГОДНІ.</span>
+    </h2>
+
+    <p class="description">
+      Кожен винахід починається з ідеї.
+      Кожне відкриття — з цікавості.
+      Кожен великий прорив — із людей,
+      які не бояться мислити по-новому.
+    </p>
+
+    <div class="timeline">
+      <div class="time-item">
+        <strong>IDEA</strong>
+        <p>Народження нових ідей.</p>
+      </div>
+      <div class="time-item">
+        <strong>SCIENCE</strong>
+        <p>Наукові дослідження.</p>
+      </div>
+      <div class="time-item">
+        <strong>INNOVATION</strong>
+        <p>Створення технологій.</p>
+      </div>
+      <div class="time-item">
+        <strong>FUTURE</strong>
+        <p>Зміни на краще.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-number"><span>08</span> / 09 — TOMORROW</div>
+</section>
+
+<!-- SLIDE 09 -->
+
+<section class="slide" id="s9">
+  <div class="slide-bg" style="
+  background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90')">
+  </div>
+
+  <div class="content final reveal">
+    <div class="final-mark">✦</div>
+
+    <div class="kicker">OUR FINAL STATEMENT</div>
+
+    <h2>
+      WE CHOOSE<br>
+      <span class="gradient">THE FUTURE.</span>
+    </h2>
+
+    <p class="description">
+      Ми виступаємо ЗА технологічний прогрес,
+      адже він відкриває людству нові можливості,
+      допомагає рятувати життя, розвивати науку
+      та покращувати світ.
+
+      <br><br>
+
+      Так, технології мають ризики. Але саме людина
+      визначає, як їх використовувати.
+
+      <br><br>
+
+      <strong style="color:white">
+        Не потрібно боятися майбутнього.
+        Потрібно створювати його відповідально.
+      </strong>
+    </p>
+
+    <div class="actions" style="justify-content:center">
+      <a href="#s1" class="button primary">↺ ПЕРЕГЛЯНУТИ ЩЕ РАЗ</a>
+    </div>
+
+    <div class="kicker" style="margin-top:60px">
+      FUTURETECH © 2035 — THE FUTURE IS IN OUR HANDS.
+    </div>
+  </div>
+
+  <div class="slide-number"><span>09</span> / 09 — THE END</div>
+</section>
+
+<div class="controls">
+  <div class="counter" id="counter">01 / 09</div>
+  <button onclick="move(-1)" aria-label="Попередній слайд">←</button>
+  <button onclick="move(1)" aria-label="Наступний слайд">→</button>
+</div>
+
+<script>
+
+// SLIDE NAVIGATION
+
+const slides = [...document.querySelectorAll(".slide")];
+const progress = document.getElementById("progress");
+const counter = document.getElementById("counter");
+
+let current = 0;
+
+function update() {
+  const scroll = window.scrollY;
+  const max = document.documentElement.scrollHeight - innerHeight;
+
+  progress.style.width =
+    (max > 0 ? scroll / max * 100 : 0) + "%";
+
+  let best = 0;
+  let distance = Infinity;
+
+  slides.forEach((slide, i) => {
+    const d = Math.abs(slide.getBoundingClientRect().top);
+    if (d < distance) {
+      distance = d;
+      best = i;
+    }
+  });
+
+  current = best;
+  counter.textContent =
+    String(current + 1).padStart(2, "0") + " / 09";
+}
+
+function move(direction) {
+  const next = Math.max(0, Math.min(slides.length - 1,
+    current + direction));
+
+  slides[next].scrollIntoView({ behavior: "smooth" });
+}
+
+window.addEventListener("scroll", update, { passive: true });
+
+document.addEventListener("keydown", e => {
+  if (["ArrowDown", "ArrowRight", "PageDown"].includes(e.key)) {
+    e.preventDefault();
+    move(1);
+  }
+
+  if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) {
+    e.preventDefault();
+    move(-1);
+  }
+});
+
+// REVEAL ANIMATIONS
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// ANIMATED PARTICLES
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+  canvas.width = innerWidth * devicePixelRatio;
+  canvas.height = innerHeight * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+
+  particles = Array.from({length: 65}, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 1.8 + .3,
+    speed: Math.random() * .35 + .1,
+    alpha: Math.random() * .6 + .2
+  }));
+}
+
+function animate() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+
+    if (p.y < 0) {
+      p.y = innerHeight;
+      p.x = Math.random() * innerWidth;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(100,220,255,${p.alpha})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize", resize);
+resize();
+animate();
+update();
+
+</script>
+</body>
+</html>
